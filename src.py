@@ -1,21 +1,36 @@
-def main():
-    # 1. Wanna play against AI or player?
-    startGame()
-    board = create_board()
-    render(board)
-    print(board)
-    # 2. Create the board
+import random as rand
+import tkinter as tk
 
-def create_board():
-    return [" "] * 9
+def newGame():
+    pass
 
-def startGame():
-    print("\nPick opponent: ")
-    print("a. Player")
-    print("b. Bot")
-    choice = input("Select a or b: ")
-    return choice
-
-main()
+def nextTurn():
+    pass
 
 
+
+#Game setup
+players = ["X", "O"]
+player = rand.choice(players)
+buttons = [[0,0,0],
+           [0,0,0],
+           [0,0,0]]
+
+
+#Window setup
+window = tk.Tk()
+window.title("Tic Tac Toe")
+label = tk.Label(text=player +"'s turn", font=("Arial", 20))
+label.pack(side="top")
+
+resetButton = tk.Button(text="restart", font=("Arial", 20), command=newGame)
+
+frame = tk.Frame(window)
+frame.pack()
+
+for row in range(3):
+    for cols in range(3):
+        buttons[row][cols] = tk.Button(frame, text="", font=("Arial", 20), width=5, height=2, command=lambda row=row, column=cols: nextTurn(row,cols))
+        buttons[row][cols].grid(row=row, column=cols)
+
+window.mainloop()
