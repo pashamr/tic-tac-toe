@@ -87,17 +87,17 @@ window = tk.Tk()
 window.config(bg="#3b3b3b")
 window.title("Tic Tac Toe")
 label = tk.Label(text=player +"'s turn", font=("Consolas", 20), bg="#3b3b3b", fg="white")
-label.pack(side="top")
+label.grid(row=0,column=0,columnspan=3,sticky="we")
 
 resetButton = tk.Button(text="RESTART", font=("Consolas", 20), bg="#3b3b3b",fg= "white", command=newGame)
-resetButton.pack(side="bottom")
+resetButton.grid(row=4, column=0, columnspan=3, sticky="we")
 
 frame = tk.Frame(window,bg="#3b3b3b")
-frame.pack()
+frame.grid(row=1, column=0, columnspan=3)
 
 for row in range(3):
     for cols in range(3):
-        buttons[row][cols] = tk.Button(frame, text="", font=("Consolas", 60, "bold"),width= 5, height= 1, command=lambda row=row, cols=cols: nextTurn(row,cols))
-        buttons[row][cols].grid(row=row, column=cols)
+        buttons[row][cols] = tk.Button(frame, text="", font=("Consolas", 50, "bold"),width= 5, height= 1, bg="#3b3b3b",fg="#fffacd", command=lambda row=row, cols=cols: nextTurn(row,cols))
+        buttons[row][cols].grid(row=row+1, column=cols)
 
 window.mainloop()
