@@ -6,7 +6,7 @@ def newGame():
 
     for row in range(3):
         for cols in range(3):
-            buttons[row][cols].config(text="", state="normal", bg="#3b3b3b", fg="#fffacd")
+            buttons[row][cols].config(text="", state="normal", bg="#3b3b3b", fg="white")
 
     player = rand.choice(players)
     label.config(text=player + "'s Turn", fg="white")
@@ -18,7 +18,7 @@ def nextTurn(row, cols):
 
         winner, combination = checkWinner()
         if winner:
-            label.config(text=winner + " Wins!", foreground="green")
+            label.config(text=winner + " Wins!", foreground="#00cd00")
             highlightWinningCells(combination)
             disableBoard()
             return
@@ -39,7 +39,7 @@ def nextTurn(row, cols):
 
 def highlightWinningCells(combination):
     for (row, cols) in combination:
-        buttons[row][cols].config(bg="green", fg="green")
+        buttons[row][cols].config(bg="#00cd00", fg="#00cd00")
 
 def disableBoard():
     for row in range(3):
@@ -102,7 +102,7 @@ frame.grid(row=1, column=0, columnspan=3)
 
 for row in range(3):
     for cols in range(3):
-        buttons[row][cols] = tk.Button(frame, text="", font=("Consolas", 50, "bold"),width= 5, height= 1, bg="#3b3b3b",fg="#fffacd", command=lambda row=row, cols=cols: nextTurn(row,cols))
+        buttons[row][cols] = tk.Button(frame, text="", font=("Consolas", 50, "bold"),width= 5, height= 1, bg="#3b3b3b",fg="white", command=lambda row=row, cols=cols: nextTurn(row,cols))
         buttons[row][cols].grid(row=row+1, column=cols)
 
 window.mainloop()
