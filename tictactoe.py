@@ -9,7 +9,7 @@ def newGame():
             buttons[row][cols].config(text="", state="normal")
 
     player = rand.choice(players)
-    label.config(text=player + "'s Turn")
+    label.config(text=player + "'s Turn", fg="white")
 
 def nextTurn(row, cols):
     global player 
@@ -84,19 +84,20 @@ buttons = [[0,0,0],
 
 #Window setup
 window = tk.Tk()
+window.config(bg="#3b3b3b")
 window.title("Tic Tac Toe")
-label = tk.Label(text=player +"'s turn", font=("Consolas", 20))
+label = tk.Label(text=player +"'s turn", font=("Consolas", 20), bg="#3b3b3b", fg="white")
 label.pack(side="top")
 
-resetButton = tk.Button(text="RESTART", font=("Consolas", 20), command=newGame)
+resetButton = tk.Button(text="RESTART", font=("Consolas", 20), bg="#3b3b3b",fg= "white", command=newGame)
 resetButton.pack(side="bottom")
 
-frame = tk.Frame(window)
+frame = tk.Frame(window,bg="#3b3b3b")
 frame.pack()
 
 for row in range(3):
     for cols in range(3):
-        buttons[row][cols] = tk.Button(frame, text="", font=("Arial", 20), width=5, height=2, command=lambda row=row, cols=cols: nextTurn(row,cols))
+        buttons[row][cols] = tk.Button(frame, text="", font=("Consolas", 60, "bold"),width= 5, height= 1, command=lambda row=row, cols=cols: nextTurn(row,cols))
         buttons[row][cols].grid(row=row, column=cols)
 
 window.mainloop()
