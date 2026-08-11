@@ -6,7 +6,7 @@ def newGame():
 
     for row in range(3):
         for cols in range(3):
-            buttons[row][cols].config(text="", state="normal", bg="#3b3b3b")
+            buttons[row][cols].config(text="", state="normal", bg="#3b3b3b", fg="#fffacd")
 
     player = rand.choice(players)
     label.config(text=player + "'s Turn", fg="white")
