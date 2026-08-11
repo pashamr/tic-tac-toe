@@ -6,7 +6,7 @@ def newGame():
 
     for row in range(3):
         for cols in range(3):
-            buttons[row][cols].config(text="", state="normal")
+            buttons[row][cols].config(text="", state="normal", bg="#3b3b3b")
 
     player = rand.choice(players)
     label.config(text=player + "'s Turn", fg="white")
@@ -16,9 +16,10 @@ def nextTurn(row, cols):
     if buttons[row][cols]["text"] == "":
         buttons[row][cols].config(text=player)
 
-        winner = checkWinner()
+        winner, combination = checkWinner()
         if winner:
             label.config(text=winner + " Wins!", foreground="green")
+            highlightWinningCells(combination)
             disableBoard()
             return
         
@@ -35,6 +36,10 @@ def nextTurn(row, cols):
             player = "X"
 
         label.config(text=player + "'s Turn")
+
+def highlightWinningCells(combination):
+    for (row, cols) in combination:
+        buttons[row][cols].config(bg="green", fg="green")
 
 def disableBoard():
     for row in range(3):
@@ -71,9 +76,9 @@ def checkWinner():
         valueC = buttons[c[0]][c[1]]["text"]
 
         if valueA != "" and valueA == valueB == valueC:
-            return valueA
+            return valueA, combination
         
-    return None
+    return None, None
 
 #Game setup
 players = ["X", "O"]
