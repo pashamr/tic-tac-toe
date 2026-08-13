@@ -14,9 +14,6 @@ def newGame():
     player = rand.choice(players)
     label.config(text=player + "'s Turn", fg="white")
 
-    if player == aiSymbol :
-        window.after(800, randomAIMove)
-
 def endTurnCheck():
     global player
     winner, combination = checkWinner()
@@ -42,30 +39,11 @@ def endTurnCheck():
     label.config(text=player + "'s Turn")
 
 
-def randomAIMove():
-    global player
-    emptyCells = []
-
-    for row in range(3):
-        for cols in range(3):
-            if buttons[row][cols]["text"] == "" :
-                emptyCells.append((row, cols))
-
-    cellChoice = rand.choice(emptyCells)
-    row, cols = cellChoice
-    buttons[row][cols].config(text=player)
-    endTurnCheck()
-
-
-
 def nextTurn(row, cols):
     global player, aiSymbol
     if buttons[row][cols]["text"] == "":
         buttons[row][cols].config(text=player)
         endTurnCheck()
-
-        if player == aiSymbol:
-            window.after(800,randomAIMove)
 
 
 def highlightWinningCells(combination):
