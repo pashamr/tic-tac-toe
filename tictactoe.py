@@ -15,7 +15,7 @@ def newGame():
     label.config(text=player + "'s Turn", fg="white")
 
     if player == aiSymbol :
-        window.after(800, randomAIMove)
+        window.after(800, AIMove)
 
 def endTurnCheck():
     global player
@@ -42,7 +42,7 @@ def endTurnCheck():
     label.config(text=player + "'s Turn")
 
 
-def randomAIMove():
+def findWinningMove(symbol):
     global player
     emptyCells = []
 
@@ -51,12 +51,15 @@ def randomAIMove():
             if buttons[row][cols]["text"] == "" :
                 emptyCells.append((row, cols))
 
-    cellChoice = rand.choice(emptyCells)
-    row, cols = cellChoice
-    buttons[row][cols].config(text=player)
-    endTurnCheck()
+    for (row,cols) in emptyCells:
+        buttons[row][cols].config(text=symbol)
+        winner, _ = checkWinner()
+        buttons[row][cols].config(text="")
 
+        if winner == symbol:
+            return (row, cols)
 
+    return None
 
 def nextTurn(row, cols):
     global player, aiSymbol
@@ -65,7 +68,29 @@ def nextTurn(row, cols):
         endTurnCheck()
 
         if player == aiSymbol:
-            window.after(800,randomAIMove)
+            window.after(800,AIMove)
+
+def AIMove():
+    global player
+    move = findWinningMove(aiSymbol)
+
+    if move is None:
+        move = findWinningMove(humanSymbol)
+
+    if move is None:
+        emptyCells = []
+        
+        for row in range(3):
+            for cols in range(3):
+                if buttons[row][cols]["text"] == "" :
+                    emptyCells.append((row, cols))
+
+        move = rand.choice(emptyCells)
+
+    row, cols = move
+    buttons[row][cols].config(text=player)
+    endTurnCheck()
+
 
 
 def highlightWinningCells(combination):
