@@ -2,40 +2,71 @@ import random as rand
 import tkinter as tk
 
 def newGame():
-    global player
+    global player, humanSymbol, aiSymbol
 
     for row in range(3):
         for cols in range(3):
             buttons[row][cols].config(text="", state="normal", bg="#3b3b3b", fg="white")
 
+    humanSymbol = rand.choice(players)
+    aiSymbol = "X" if humanSymbol =="O" else "O"
+
     player = rand.choice(players)
     label.config(text=player + "'s Turn", fg="white")
 
+    if player == aiSymbol :
+        window.after(800, randomAIMove)
+
+def endTurnCheck():
+    global player
+    winner, combination = checkWinner()
+
+    if winner:
+        label.config(text=winner + " Wins!", foreground="#00cd00")
+        highlightWinningCells(combination)
+        disableBoard()
+        return
+    
+    tie = checkTie()
+        
+    if tie:
+        label.config(text="Draw", foreground="red")
+        disableBoard()
+        return
+    
+    if player == "X" :
+        player = "O"
+    else :
+        player = "X"
+    
+    label.config(text=player + "'s Turn")
+
+
+def randomAIMove():
+    global player
+    emptyCells = []
+
+    for row in range(3):
+        for cols in range(3):
+            if buttons[row][cols]["text"] == "" :
+                emptyCells.append((row, cols))
+
+    cellChoice = rand.choice(emptyCells)
+    row, cols = cellChoice
+    buttons[row][cols].config(text=player)
+    endTurnCheck()
+
+
+
 def nextTurn(row, cols):
-    global player 
+    global player, aiSymbol
     if buttons[row][cols]["text"] == "":
         buttons[row][cols].config(text=player)
+        endTurnCheck()
 
-        winner, combination = checkWinner()
-        if winner:
-            label.config(text=winner + " Wins!", foreground="#00cd00")
-            highlightWinningCells(combination)
-            disableBoard()
-            return
-        
-        tie = checkTie()
+        if player == aiSymbol:
+            window.after(800,randomAIMove)
 
-        if tie:
-            label.config(text="Draw", foreground="red")
-            disableBoard()
-            return
-
-        if player == "X" :
-            player = "O"
-        else :
-            player = "X"
-
-        label.config(text=player + "'s Turn")
 
 def highlightWinningCells(combination):
     for (row, cols) in combination:
@@ -105,4 +136,5 @@ for row in range(3):
         buttons[row][cols] = tk.Button(frame, text="", font=("Consolas", 50, "bold"),width= 5, height= 1, bg="#3b3b3b",fg="white", command=lambda row=row, cols=cols: nextTurn(row,cols))
         buttons[row][cols].grid(row=row+1, column=cols)
 
+newGame()
 window.mainloop()
