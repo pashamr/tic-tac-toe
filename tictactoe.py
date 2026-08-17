@@ -136,30 +136,38 @@ def checkWinner():
         
     return None, None
 
-#Game setup
-players = ["X", "O"]
-player = rand.choice(players)
-buttons = [[0,0,0],
-           [0,0,0],
-           [0,0,0]]
+def main():
+    global player, players, buttons, window, label, resetButton, frame
 
-#Window setup
-window = tk.Tk()
-window.config(bg="#3b3b3b")
-window.title("Tic Tac Toe")
-label = tk.Label(text=player +"'s turn", font=("Consolas", 20), bg="#3b3b3b", fg="white")
-label.grid(row=0,column=0,columnspan=3,sticky="we")
+    #Game setup
+    players = ["X", "O"]
+    player = rand.choice(players)
+    buttons = [[0,0,0],
+            [0,0,0],
+            [0,0,0]]
 
-resetButton = tk.Button(text="RESTART", font=("Consolas", 20), bg="#3b3b3b",fg= "white", command=newGame)
-resetButton.grid(row=4, column=0, columnspan=3, sticky="we")
+    #Window setup
+    window = tk.Tk()
+    window.config(bg="#3b3b3b")
+    window.title("Tic Tac Toe")
+    label = tk.Label(text=player +"'s turn", font=("Consolas", 20), bg="#3b3b3b", fg="white")
+    label.grid(row=0,column=0,columnspan=3,sticky="we")
 
-frame = tk.Frame(window,bg="#3b3b3b")
-frame.grid(row=1, column=0, columnspan=3)
+    resetButton = tk.Button(text="RESTART", font=("Consolas", 20), bg="#3b3b3b",fg= "white", command=newGame)
+    resetButton.grid(row=4, column=0, columnspan=3, sticky="we")
 
-for row in range(3):
-    for cols in range(3):
-        buttons[row][cols] = tk.Button(frame, text="", font=("Consolas", 50, "bold"),width= 5, height= 1, bg="#3b3b3b",fg="white", command=lambda row=row, cols=cols: nextTurn(row,cols))
-        buttons[row][cols].grid(row=row+1, column=cols)
+    frame = tk.Frame(window,bg="#3b3b3b")
+    frame.grid(row=1, column=0, columnspan=3)
 
-newGame()
-window.mainloop()
+    for row in range(3):
+        for cols in range(3):
+            buttons[row][cols] = tk.Button(frame, text="", font=("Consolas", 50, "bold"),width= 5, height= 1, bg="#3b3b3b",fg="white", command=lambda row=row, cols=cols: nextTurn(row,cols))
+            buttons[row][cols].grid(row=row+1, column=cols)
+
+    newGame()
+    window.mainloop()
+
+if __name__ == "__main__":
+    main()
+
+
